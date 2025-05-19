@@ -104,7 +104,7 @@ qk1 y qk2 se obtienen mediante las [expresiones 15 y 16](#expresiones-15-y-16) r
 
 ![qk2_theta](https://latex.codecogs.com/png.image?\dpi{150}\theta_{k2}%20=%20\frac{(\tau%20+%20t)^2}{4\tau%20T_2}%20\,%20\theta_{12}%20\quad%20\Rightarrow%20\quad%20q_{k2}%20=%20\left(%20\cos\left(%20\frac{\theta_{k2}}{2}%20\right),\;%20n_{12}%20\cdot%20\sin\left(%20\frac{\theta_{k2}}{2}%20\right)%20\right))
 
-Los ángulos de rotación que se utilizan para obtener los ángulos de rotación respecto del tiempo se obtienen con los conjuntos de [expresiones 17 y 18](#expresiones-17-y-18). Estas expresiones son idénticas a las [5,6](#expresiones-5-y-6) y [7](#expresión-7) ya que tienen el mismo fin, es decir, calcular el ángulo de rotación alrededor del eje.
+Los ángulos de rotación que se utilizan para obtener los ángulos de rotación respecto del tiempo se obtienen con los conjuntos de [expresiones 17 y 18](#expresiones-17-y-18). Estas expresiones son idénticas a las [5, 6](#expresiones-5-y-6) y [7](#expresión-7) ya que tienen el mismo fin, es decir, calcular el ángulo de rotación alrededor del eje.
 <h5>Expresiones 17 y 18:
 
 ![q01_formula](https://latex.codecogs.com/png.image?\dpi{150}q_{01}%20=%20q_0^{-1}%20\cdot%20q_1%20\\%20\theta_{01}%20=%202\arccos(w_{01})%20\\%20n_{01}%20=%20\frac{v_{01}}{\sin\left(\frac{\theta_{01}}{2}\right)})
@@ -116,6 +116,25 @@ Los ángulos de rotación que se utilizan para obtener los ángulos de rotación
 Una vez que se han proporcionado todas las fórmulas, se pasará a la implementación en Matlab y la obtención de resultados.
 
 # 3. Resultados
-aa
+## 3.1 Resultados para la interpolación cartesiana
+Para implementar un algoritmo en Matlab que haga una interpolación cartesiana con cuaterniones se ha creado una función llamada qinter que recibe como parámetros de entrada las matrices que definen la posición y orientación de dos puntos A y B en el espacio y el parámetro lambda para saber el instante de tiempo en el que se encuentra el efector final entre los dos puntos. El código elaborado para esta primera parte de la práctica es el de la [figura 1](#Figura-1).
+<h5>Figura 1:
+
+<img src="https://github.com/user-attachments/assets/561f36ed-a072-4399-b051-8f3c95311f7c" width="300"/>
+
+El código de la [figura 1](#Figura-1) se divide en dos partes, una para la posición y otra para la orientación. Dado que el parámetro lambda se obtiene como entrada, para el cálculo de la posición solo hace falta aplicar la [expresión 2](#Expresión-2) del apartado de [interpolación cartesiana de la posición](#211-Interpolación-de-la-posición).
+Para la parte de la orientación se aplicarán las expresiones expuestas en el apartado de [interpolación cartesiana de la orientación](#212-Interpolación-de-la-orientación). Para pasar de matrices a cuaterniones, realizar multiplicaciones de estos y su inverso se han proporcionado unas funciones de Matlab llamadas tr2q(), qqmul() y qinv().
+Para comprobar este código, realmente solo se puede ver si para lambda 0 y lambda 1 los cuaterniones obtenidos se corresponden a los de los puntos A y B o en este caso, se puede pasar mediante la función q2tr() a forma matricial y comparar matrices. En el caso de esta práctica, ejecutando para lambda 0 y lambda 1 se obtienen los resultados mostrados en las figuras [2](#Figura-2) y [3](#Figura-3) que se corresponden con las matrices que definen los puntos A y B.
+<h5>Figura 2:
+
+
+
+<h5>Figura 3:
+
+
+
+
+## 3.1 Resultados para el suavizado de la trayectoria
+
 # 4. Conclusión
 aa
