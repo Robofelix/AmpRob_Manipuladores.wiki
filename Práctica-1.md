@@ -142,15 +142,28 @@ Para comprobar este código, realmente solo se puede ver si para lambda 0 y lamb
 <img src="https://github.com/user-attachments/assets/4406d3df-2524-4686-8e86-693227b496a2" width="300"/>
 
 ## 3.1 Resultados para el suavizado de la trayectoria
-El código elaborado para esta segunda parte de la práctica es el de la [figura 4](#Figura-4).
-Consiste en un condicional que comprueba en cual de las 3 partes de la trayectoria se encuentra el manipulador en ese instante, es decir, si se encuentra en las partes lineales 1 y 3 o se encuentra en el rango temporal [−τ,τ] correspondiente al suavizado de la trayectoria. Para las partes lineales, el programa utiliza el código del apartado de [interpolación cartesiana](#31-Resultados-para-la-interpolación-cartesiana) y para la parte de suavizado se ha elaborado un código utilizando los fundamentos teóricos del apartado de [suavizado de trayectorias](#22-Suavizado-de-trayectorias).
+El código elaborado para esta segunda parte de la práctica es el de la [figura 4](#Figura-4). Consiste en una función que recibe como parámetros de entrada los 3 puntos que conforman la trayectoria, el tiempo actual t, la tau que define el intervalo de suavizado y la T que define el intervalo de tiempo que debe tardar el efector final en llegar del punto A al punto C.
 
+La función consiste en un condicional que comprueba en cual de las 3 partes de la trayectoria se encuentra el manipulador en ese instante, es decir, si se encuentra en las partes lineales 1 y 3 o se encuentra en el rango temporal [−τ,τ] correspondiente al suavizado de la trayectoria. Para las partes lineales, el programa utiliza el código del apartado de [interpolación cartesiana](#31-Resultados-para-la-interpolación-cartesiana) y para la parte de suavizado se ha elaborado un código utilizando los fundamentos teóricos del apartado de [suavizado de trayectorias](#22-Suavizado-de-trayectorias).
 
-
+Para la parte de la posición utiliza la [expresión 13](#expresión-13) del apartado [suavizado de la posición](#221-Suavizado-de-la-posición). Para la parte de la orientación sigue el procedimiento explicado en el apartado [suavizado de la orientación](#222-Suavizado-de-la-orientación). en este apartado se vuelven a utilizar las funciones predefinidas para pasar de matriz a cuaternión y para multiplicar e invertir cuaterniones.
 <h5>Figura 4:
 <br><br>
 
 <img src="https://github.com/user-attachments/assets/43326db2-9560-4c1c-8874-25262db0b2aa" width="800"/>
+
+
+Cuando se ejecuta la función implementada en Matlab se obtienen los siguientes resultados:
+
+<h5>Figura 5:
+<br><br>
+
+<img src="https://github.com/user-attachments/assets/74b4edde-b2e8-4f14-8b65-f0d981388e54" width="500"/>
+
+<h5>Figura 6:
+<br><br>
+
+<img src="https://github.com/user-attachments/assets/eeca428c-7552-484c-8a34-86abce9cf894" width="500"/>
 
 # 4. Conclusión
 aa
