@@ -165,5 +165,11 @@ Cuando se ejecuta la función implementada en Matlab se obtienen los siguientes 
 
 <img src="https://github.com/user-attachments/assets/eeca428c-7552-484c-8a34-86abce9cf894" width="500"/>
 
+<h5>Vídeo del funcionamiento del manipulador:
+<br><br>
+
+(Movimiento del manipulador)[https://github.com/user-attachments/assets/8edaf408-f106-4909-a322-5c61cef02ce1]
+
+
 # 4. Conclusión
 aa
