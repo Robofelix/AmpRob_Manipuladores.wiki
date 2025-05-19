@@ -70,8 +70,50 @@ Finalmente, podemos aplicar este cuaternión de rotación sobre qa para obtener 
 
 ## 2.2 Suavizado de trayectorias
 La principal utilidad del suavizado de trayectorias es que evita la aparición de discontinuidades en la velocidad, es decir, aceleraciones que se pueden ir al infinito. Si se tiene una trayectoria cartesiana definida por varios puntos, es posible el movimiento a lo largo de ella generando una trayectoria cartesiana lineal entre puntos, suavizada en los puntos intermedios.
-La trayectoria se divide en 3 partes: La primera y la tercera consisten en una trayectoria linear que se calcula como en el apartado anterior ([2.1 Interpolación cartesiana](#2.1-Interpolación-cartesiana))
+La trayectoria se divide en 3 partes: La primera y la tercera consisten en una trayectoria linear que se calcula como en el apartado anterior ([2.1 Interpolación cartesiana](#21-Interpolación-cartesiana)) y en la segunda se implementa el suavizado en un tiempo −τ < t < τ.
 
+### 2.2.1 Suavizado de la posición
+Para el suavizado de la posición hay que tener en cuenta que la aceleración es constante en el segmento [−τ,τ] y está definida por las velocidades en el primer y tercer segmento ([expresión 12](#expresión-12)).
+<h5>Expresión 12:
+
+![p_ddot](https://latex.codecogs.com/png.image?\dpi{150}\ddot{p}%20=%20\frac{\Delta%20\dot{p}}{2\tau}%20=%20\frac{\dot{p}(\tau)%20-%20\dot{p}(-\tau)}{2\tau}%20=%20\frac{\Delta%20p_2}{2\tau%20T_2}%20-%20\frac{\Delta%20p_1}{2\tau%20T_1},%20\quad%20\ddot{p}%20\in%20\mathbb{R}^3)
+
+Integrando la ([expresión 12](#expresión-12)) se obtiene la expresión de la velocidad, y de esta, aplicando la condición de contorno e integrando de nuevo con una segunda condición de contorno, se obtiene la ([expresión 13](#expresión-13)) que calcula la posición suavizada para cada instante de tiempo.
+<h5>Expresión 13:
+
+![p_t_formula](https://latex.codecogs.com/png.image?\dpi{150}p(t)%20=%20p_1%20-%20\frac{(\tau%20-%20t)^2}{4\tau%20T_1}%20\,%20\Delta%20p_1%20+%20\frac{(\tau%20+%20t)^2}{4\tau%20T_2}%20\,%20\Delta%20p_2)
+
+### 2.2.2 Suavizado de la orientación
+Ahora se tienen 3 poses. La orientación de cada pose está representada por un cuaternión q0, q1, q2.
+Para ir de q0 a q1, se puede obtener el cuaternión de interpolación, que contiene información sobre un eje de rotación (n1) y un ángulo de rotación (θ1(λ)) que varía desde θ1(0)=0 hasta θ1(1)=θ1. Es decir, se usa λ para modificar el ángulo de rotación con el tiempo.
+Por lo tanto, se puede cuantificar el cambio de rotación entre q0 y q1 mediante θ1, y el cambio de rotación entre q1 y q2 mediante θ2.
+De forma similar a lo que se hizo con la posición, se puede suavizar la orientación usando un polinomio de segundo orden como en la [expresión 14](#expresión-14):
+<h5>Expresión 14:
+
+![q_t_formula](https://latex.codecogs.com/png.image?\dpi{150}q(t)%20=%20q_1%20\cdot%20q\left(-\frac{(\tau%20-%20t)^2}{4\tau%20T_1}%20\,%20\theta_1,%20n_1\right)%20\cdot%20q\left(\frac{(\tau%20+%20t)^2}{4\tau%20T_2}%20\,%20\theta_2,%20n_2\right),%20\quad%20t%20\in%20[-\tau,%20\tau])
+
+Donde:
+
+![qk_formula](https://latex.codecogs.com/png.image?\dpi{150}q_{k1}%20=%20q\left(-\frac{(\tau%20-%20t)^2}{4\tau%20T_1}%20\,%20\theta_1,%20n_1\right),%20\quad%20q_{k2}%20=%20q\left(\frac{(\tau%20+%20t)^2}{4\tau%20T_2}%20\,%20\theta_2,%20n_2\right))
+
+
+qk1 y qk2 se obtienen mediante las [expresiones 15 y 16](#expresiones-15-y-16) respectivamente.
+<h5>Expresiones 15 y 16:
+
+![qk1_theta](https://latex.codecogs.com/png.image?\dpi{150}\theta_{k1}%20=%20-\frac{(\tau%20-%20t)^2}{4\tau%20T_1}%20\,%20\theta_{01}%20\quad%20\Rightarrow%20\quad%20q_{k1}%20=%20\left(%20\cos\left(%20\frac{\theta_{k1}}{2}%20\right),\;%20n_{01}%20\cdot%20\sin\left(%20\frac{\theta_{k1}}{2}%20\right)%20\right))
+
+![qk2_theta](https://latex.codecogs.com/png.image?\dpi{150}\theta_{k2}%20=%20\frac{(\tau%20+%20t)^2}{4\tau%20T_2}%20\,%20\theta_{12}%20\quad%20\Rightarrow%20\quad%20q_{k2}%20=%20\left(%20\cos\left(%20\frac{\theta_{k2}}{2}%20\right),\;%20n_{12}%20\cdot%20\sin\left(%20\frac{\theta_{k2}}{2}%20\right)%20\right))
+
+Los ángulos de rotación que se utilizan para obtener los ángulos de rotación respecto del tiempo se obtienen con los conjuntos de [expresiones 17 y 18](#expresiones-17-y-18). Estas expresiones son idénticas a las [5,6](#expresiones-5-y-6) y [7](#expresión-7) ya que tienen el mismo fin, es decir, calcular el ángulo de rotación alrededor del eje.
+<h5>Expresiones 17 y 18:
+
+![q01_formula](https://latex.codecogs.com/png.image?\dpi{150}q_{01}%20=%20q_0^{-1}%20\cdot%20q_1%20\\%20\theta_{01}%20=%202\arccos(w_{01})%20\\%20n_{01}%20=%20\frac{v_{01}}{\sin\left(\frac{\theta_{01}}{2}\right)})
+
+![q12_formula](https://latex.codecogs.com/png.image?\dpi{150}q_{12}%20=%20q_1^{-1}%20\cdot%20q_2%20\\%20\theta_{12}%20=%202\arccos(w_{12})%20\\%20n_{12}%20=%20\frac{v_{12}}{\sin\left(\frac{\theta_{12}}{2}\right)})
+
+
+
+Una vez que se han proporcionado todas las fórmulas, se pasará a la implementación en Matlab y la obtención de resultados.
 
 # 3. Resultados
 aa
