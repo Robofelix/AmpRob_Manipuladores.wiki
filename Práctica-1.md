@@ -56,11 +56,9 @@ Con el ángulo de rotación respecto del tiempo ya se puede obtener el cuaterni�
 
 ![wrot](https://latex.codecogs.com/png.image?\dpi{150}w_{\text{rot}}(\lambda)%20=%20\cos\left(%20\frac{\theta_\lambda(\lambda)}{2}%20\right))
 
-(\lambda)%20=%20\mathbf{n}%20\cdot%20\sin\left(%20\frac{\theta_\lambda(\lambda)}{2}%20\
-
 <h5>Expresión 10:
 
-![vrot](https://latex.codecogs.com/png.image?\dpi{150}\mathbf{v}_{\text{rot}}
+![vrot](https://latex.codecogs.com/png.image?\dpi{150}\mathbf{v}_{\text{rot}}(\lambda)%20=%20\mathbf{n}%20\cdot%20\sin\left(%20\frac{\theta_\lambda(\lambda)}{2}%20\right))
 
 Finalmente, podemos aplicar este cuaternión de rotación sobre qa para obtener el cuaternión interpolado qb ([expresión 11](#expresión-11)):
 <h5>Expresión 11:
