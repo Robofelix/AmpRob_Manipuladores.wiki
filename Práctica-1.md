@@ -40,6 +40,34 @@ Dado que se va a trabajar en cuaterniones, para calcular la rotación entre un p
 
 ![q_rotation](https://latex.codecogs.com/png.image?\dpi{150}q_A%20\cdot%20q_C%20=%20q_B%20\quad%20\Rightarrow%20\quad%20q_C%20=%20q_A^{-1}%20\cdot%20q_B%20=%20[w_c,%20\mathbf{v}_c])
 
+Una vez calculados el eje y el ángulo de rotación, hay que interpolar el ángulo de rotación en el tiempo tomando λ como un tiempo normalizado de acuerdo con la [expresión 1](#expresión-1). Este ángulo de rotación en el tiempo se obtiene mediante la [expresión 8](#expresión-8).
+<h5>Expresión 8:
+
+![theta_lambda](https://latex.codecogs.com/png.image?\dpi{150}\theta_\lambda(t)%20=%20\lambda(t)\cdot\theta)
+
+Donde:
+
+![rotacion_inicio_fin](https://latex.codecogs.com/png.image?\dpi{150}\text{Si%20}%20t%20=%20t_i%20\Rightarrow%20\theta_\lambda%20=%200%20\quad%20\text{(la%20rotación%20no%20ha%20comenzado)})
+
+![rotacion_fin](https://latex.codecogs.com/png.image?\dpi{150}\text{Si%20}%20t%20=%20t_f%20\Rightarrow%20\theta_\lambda%20=%20\theta%20\quad%20\text{(la%20rotación%20ha%20finalizado)})
+
+Con el ángulo de rotación respecto del tiempo ya se puede obtener el cuaternión que define la rotación en cada instante del tiempo entre A y B. Para calcular la parte real se utilizará la [expresión 9](#expresión-9) y para la parte imaginaria la [expresión 10](#expresión-10).
+<h5>Expresión 9:
+
+![wrot](https://latex.codecogs.com/png.image?\dpi{150}w_{\text{rot}}(\lambda)%20=%20\cos\left(%20\frac{\theta_\lambda(\lambda)}{2}%20\right))
+
+(\lambda)%20=%20\mathbf{n}%20\cdot%20\sin\left(%20\frac{\theta_\lambda(\lambda)}{2}%20\
+
+<h5>Expresión 10:
+
+![vrot](https://latex.codecogs.com/png.image?\dpi{150}\mathbf{v}_{\text{rot}}
+
+Finalmente, podemos aplicar este cuaternión de rotación sobre qa para obtener el cuaternión interpolado qb ([expresión 11](#expresión-11)):
+<h5>Expresión 11:
+
+![q_lambda_main](https://latex.codecogs.com/png.image?\dpi{150}q_\lambda(\lambda)%20=%20q_A%20\cdot%20q_{\text{rot}}(\lambda))
+​
+![q_lambda_bounds](https://latex.codecogs.com/png.image?\dpi{150}q_\lambda(0)%20=%20q_A,%20\quad%20q_\lambda(1)%20=%20q_B)
 
 
 ## 2.2 Suavizado de trayectorias
