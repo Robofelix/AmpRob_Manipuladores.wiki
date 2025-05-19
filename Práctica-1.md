@@ -47,9 +47,9 @@ Una vez calculados el eje y el ángulo de rotación, hay que interpolar el ángu
 
 Donde:
 
-![rotacion_inicio_fin](https://latex.codecogs.com/png.image?\dpi{150}\text{Si%20}%20t%20=%20t_i%20\Rightarrow%20\theta_\lambda%20=%200%20\quad%20\text{(la%20rotación%20no%20ha%20comenzado)})
+![rotacion_inicio_fin](https://latex.codecogs.com/png.image?\dpi{150}\text{Si%20}%20t%20=%20t_i%20\Rightarrow%20\theta_\lambda%20=%200%20\quad%20\text{(la%20rotacion%20no%20ha%20comenzado)})
 
-![rotacion_fin](https://latex.codecogs.com/png.image?\dpi{150}\text{Si%20}%20t%20=%20t_f%20\Rightarrow%20\theta_\lambda%20=%20\theta%20\quad%20\text{(la%20rotación%20ha%20finalizado)})
+![rotacion_fin](https://latex.codecogs.com/png.image?\dpi{150}\text{Si%20}%20t%20=%20t_f%20\Rightarrow%20\theta_\lambda%20=%20\theta%20\quad%20\text{(la%20rotacion%20ha%20finalizado)})
 
 Con el ángulo de rotación respecto del tiempo ya se puede obtener el cuaternión que define la rotación en cada instante del tiempo entre A y B. Para calcular la parte real se utilizará la [expresión 9](#expresión-9) y para la parte imaginaria la [expresión 10](#expresión-10).
 <h5>Expresión 9:
