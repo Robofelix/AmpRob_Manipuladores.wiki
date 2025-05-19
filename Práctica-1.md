@@ -119,22 +119,38 @@ Una vez que se han proporcionado todas las fórmulas, se pasará a la implementa
 ## 3.1 Resultados para la interpolación cartesiana
 Para implementar un algoritmo en Matlab que haga una interpolación cartesiana con cuaterniones se ha creado una función llamada qinter que recibe como parámetros de entrada las matrices que definen la posición y orientación de dos puntos A y B en el espacio y el parámetro lambda para saber el instante de tiempo en el que se encuentra el efector final entre los dos puntos. El código elaborado para esta primera parte de la práctica es el de la [figura 1](#Figura-1).
 <h5>Figura 1:
-
-<img src="https://github.com/user-attachments/assets/561f36ed-a072-4399-b051-8f3c95311f7c" width="300"/>
+<br><br>
+<img src="https://github.com/user-attachments/assets/561f36ed-a072-4399-b051-8f3c95311f7c" width="400"/>
 
 El código de la [figura 1](#Figura-1) se divide en dos partes, una para la posición y otra para la orientación. Dado que el parámetro lambda se obtiene como entrada, para el cálculo de la posición solo hace falta aplicar la [expresión 2](#Expresión-2) del apartado de [interpolación cartesiana de la posición](#211-Interpolación-de-la-posición).
+
 Para la parte de la orientación se aplicarán las expresiones expuestas en el apartado de [interpolación cartesiana de la orientación](#212-Interpolación-de-la-orientación). Para pasar de matrices a cuaterniones, realizar multiplicaciones de estos y su inverso se han proporcionado unas funciones de Matlab llamadas tr2q(), qqmul() y qinv().
+
 Para comprobar este código, realmente solo se puede ver si para lambda 0 y lambda 1 los cuaterniones obtenidos se corresponden a los de los puntos A y B o en este caso, se puede pasar mediante la función q2tr() a forma matricial y comparar matrices. En el caso de esta práctica, ejecutando para lambda 0 y lambda 1 se obtienen los resultados mostrados en las figuras [2](#Figura-2) y [3](#Figura-3) que se corresponden con las matrices que definen los puntos A y B.
 <h5>Figura 2:
+<br><br>
 
+<img src="https://github.com/user-attachments/assets/dc7dd876-c09b-4fdc-b899-10f9a5aaa58a" width="300"/>
 
+<img src="https://github.com/user-attachments/assets/0811ff79-e8b1-42b1-b762-879db1ea31f0" width="300"/>
 
 <h5>Figura 3:
+<br><br>
 
+<img src="https://github.com/user-attachments/assets/b0759fda-2e5c-4278-9b1a-48ff3386811b" width="300"/>
 
-
+<img src="https://github.com/user-attachments/assets/4406d3df-2524-4686-8e86-693227b496a2" width="300"/>
 
 ## 3.1 Resultados para el suavizado de la trayectoria
+El código elaborado para esta segunda parte de la práctica es el de la [figura 4](#Figura-4).
+Consiste en un condicional que comprueba en cual de las 3 partes de la trayectoria se encuentra el manipulador en ese instante, es decir, si se encuentra en las partes lineales 1 y 3 o se encuentra en el rango temporal [−τ,τ] correspondiente al suavizado de la trayectoria. Para las partes lineales, el programa utiliza el código del apartado de [interpolación cartesiana](#31-Resultados-para-la-interpolación-cartesiana) y para la parte de suavizado se ha elaborado un código utilizando los fundamentos teóricos del apartado de [suavizado de trayectorias](#22-Suavizado-de-trayectorias).
+
+
+
+<h5>Figura 4:
+<br><br>
+
+<img src="https://github.com/user-attachments/assets/43326db2-9560-4c1c-8874-25262db0b2aa" width="800"/>
 
 # 4. Conclusión
 aa
