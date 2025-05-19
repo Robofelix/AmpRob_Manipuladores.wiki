@@ -69,6 +69,9 @@ Finalmente, podemos aplicar este cuaternión de rotación sobre qa para obtener 
 
 
 ## 2.2 Suavizado de trayectorias
+La principal utilidad del suavizado de trayectorias es que evita la aparición de discontinuidades en la velocidad, es decir, aceleraciones que se pueden ir al infinito. Si se tiene una trayectoria cartesiana definida por varios puntos, es posible el movimiento a lo largo de ella generando una trayectoria cartesiana lineal entre puntos, suavizada en los puntos intermedios.
+La trayectoria se divide en 3 partes: La primera y la tercera consisten en una trayectoria linear que se calcula como en el apartado anterior ([2.1 Interpolación cartesiana](#2.1-Interpolación-cartesiana))
+
 
 # 3. Resultados
 aa
