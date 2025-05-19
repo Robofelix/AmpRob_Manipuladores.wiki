@@ -1,10 +1,18 @@
-<div style="font-family:'Times New Roman', Times, serif;">
-
 # 1. Objetivos
 Esta práctica tiene como objetivo implementar una función en Matlab que realize una interpolación cartesiana utilizando el método de interpolación de cuaterniones de Taylor, que calcula un cuaternión intermedio entre un cuaternión inicial q1 y uno final q2, en función de un parámetro escalar λ (lambda). Además, en la segunda parte de la práctica se ampliará el código de Matlab anterior para incluir el suavizado de la trayectoria mediante el método de Taylor.
 # 2. Fundamento teórico
 En este apartado se describen los métodos y expresiones utilizados para la realización de la práctica.
 ## 2.1 Interpolación cartesiana
+Para mover el efector final (EE) en una trayectoria recta desde p₀ hasta p₁ en un tiempo T, Taylor propuso una ley temporal dada por:
+
+![lambda](https://latex.codecogs.com/png.image?\dpi{150}\lambda(t)%20=%20\frac{T%20-%20t}{T},%20\lambda%20\in%20[0,1])
+
+donde t es el tiempo actual y T es el tiempo final de la trayectoria.
+Por lo tanto, la traslación interpolada linealmente se definió como:
+
+![pt](https://latex.codecogs.com/png.image?\dpi{150}p(t)%20=%20p_1%20-%20\lambda(t)(p_1%20-%20p_0),%20p_0,%20p_1%20\in%20\mathbb{R}^3)
+
+De acuerdo con esta ley temporal, cuando λ = 0, el EE está en p₁, y cuando λ = 1, el EE está en p₀.
 
 ## 2.2 Suavizado de trayectorias
 
@@ -12,5 +20,3 @@ En este apartado se describen los métodos y expresiones utilizados para la real
 aa
 # 4. Conclusión
 aa
-
-</div>
