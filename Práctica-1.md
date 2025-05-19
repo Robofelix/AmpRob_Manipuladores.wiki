@@ -3,12 +3,14 @@ Esta práctica tiene como objetivo implementar una función en Matlab que realiz
 # 2. Fundamento teórico
 En este apartado se describen los métodos y expresiones utilizados para la realización de la práctica.
 ## 2.1 Interpolación cartesiana
-Para mover el efector final (EE) en una trayectoria recta desde p₀ hasta p₁, Taylor propuso una ley temporal dada por:
+Para mover el efector final (EE) en una trayectoria recta desde p₀ hasta p₁, Taylor propuso una ley temporal dada por la [ecuación 1](ecuación-1).
+<h5>Ecuación 1:
 
 ![lambda](https://latex.codecogs.com/png.image?\dpi{150}\lambda(t)%20=%20\frac{t%20-%20t_i}{t_f%20-%20t_i},\quad%20\lambda%20\in%20[0,1])
 
 donde t es el tiempo actual y tf y ti son, respectivamente, los tiempos final e inicial de la trayectoria.
-Por lo tanto, la traslación interpolada linealmente se definió como:
+Por lo tanto, la traslación interpolada linealmente se definió como en la [ecuación 2](ecuación-2).
+<h5>Ecuación 2:
 
 ![pt](https://latex.codecogs.com/png.image?\dpi{150}p(t)%20=%20p_0%20+%20\lambda(t)(p_1%20-%20p_0))
 
