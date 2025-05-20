@@ -173,4 +173,6 @@ https://github.com/user-attachments/assets/c19f3a6e-2d56-41f4-99dc-ae14b1e9c46c
 
 
 # 4. Conclusión
-aa
+Los resultados obtenidos al aplicar el método de Taylor para la interpolación de cuaterniones mostraron una transición continua y suave entre las orientaciones inicial y final. Se verificó que la función qpinter cumple correctamente con las condiciones de contorno para λ = 0 y λ = 1, reproduciendo exactamente los cuaterniones de entrada.
+
+En la segunda parte de la práctica, se observa que el programa realiza el suavizado correctamente evitando así cambios bruscos de velocidad. Cabe destacar que, al pasar por el punto intermedio del tramo suavizado, el efector final del manipulador presenta un pico en la gráfica del ángulo gamma. Este comportamiento indica una variación brusca en la orientación, que no se corresponde con un cambio real de postura, sino con la proximidad a una singularidad. Durante el suavizado, el efector se acerca considerablemente a dicha configuración singular, sin llegar a alcanzarla, lo que provoca una oscilación abrupta antes de retomar la trayectoria esperada.
