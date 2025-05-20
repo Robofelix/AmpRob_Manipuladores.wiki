@@ -1,6 +1,6 @@
 # Índice
 
-## [Práctica 1](./Practica-1)
+## [Práctica 1](./Práctica-1)
 - [1. Objetivos](./Practica-1#1-objetivos)
 - [2. Fundamento teórico](./Practica-1#2-fundamento-teorico)
 - [3. Resultados](./Practica-1#3-resultados)
