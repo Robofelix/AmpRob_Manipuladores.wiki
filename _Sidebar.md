@@ -27,4 +27,12 @@
 ## [Práctica 5](./Práctica-5)
 - [1. Objetivos](./Práctica-5#1-objetivos)
 - [2. Fundamento teórico](./Práctica-5#2-fundamento-teórico)
-- [3.]()
+- [3. Resultados](./Práctica-5#3-resultados)
+- [4. Conclusión](./Práctica-5#4-conclusión)
+
+## [Práctica 6](./Práctica-6)
+- [1. Objetivos](./Práctica-6#1-objetivos)
+- [2. Fundamento teórico](./Práctica-6#2-fundamento-teórico)
+- [3. Resultados](./Práctica-6#3-resultados)
+- [4. Conclusión](./Práctica-6#4-conclusión)
+
