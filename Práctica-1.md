@@ -7,13 +7,13 @@ En este apartado se describen los métodos y expresiones utilizados para la real
 Para mover el efector final (EE) en una trayectoria recta desde p₀ hasta p₁, Taylor propuso una ley temporal dada por la [expresión 1](#expresión-1).
 <h5>Expresión 1:
 
-![lambda](https://latex.codecogs.com/png.image?\dpi{150}\lambda(t)%20=%20\frac{t%20-%20t_i}{t_f%20-%20t_i},\quad%20\lambda%20\in%20[0,1])
+$$\lambda(t) = \frac{t - t_i}{t_f - t_i}, \quad \lambda \in [0,1]$$
 
 donde t es el tiempo actual y tf y ti son, respectivamente, los tiempos final e inicial de la trayectoria.
 Por lo tanto, la traslación interpolada linealmente se definió como en la [expresión 2](#expresión-2).
 <h5>Expresión 2:
 
-![pt](https://latex.codecogs.com/png.image?\dpi{150}p(t)%20=%20p_0%20+%20\lambda(t)(p_1%20-%20p_0))
+$$p(t) = p_0 + \lambda(t)(p_1 - p_0)$$
 
 De acuerdo con esta ley temporal, cuando λ = 0, el EE está en p₀, y cuando λ = 1, el EE está en p₁.
 
@@ -23,50 +23,84 @@ En este caso se interpolará utilizando cuaterniones ya que otras formas de repr
 Un cuaternión se representa normalmente como en la [expresión 3](#expresión-3) aunque en esta práctica conviene más la representación como una rotación de un ángulo θ alrededor de un eje n (representación eje-ángulo) [expresión 4](#expresión-4).
 <h5>Expresión 3:
 
-![q_formula](https://latex.codecogs.com/png.image?\dpi{150}q%20=%20\underbrace{w}_{\text{real%20(escalar)}}%20+%20\underbrace{x%20i%20+%20y%20j%20+%20z%20k}_{\text{imaginario%20(vector)}}%20=%20[w,%20x,%20y,%20z]%20=%20[x,%20y,%20z,%20w])
+$$
+q = w + x i + y j + z k = [w, x, y, z] = [x, y, z, w]
+$$
+
+donde:
+- w      → parte real (escalar)
+- x·i + y·j + z·k → parte imaginaria (vectorial)
 
 <h5>Expresión 4:
 
-![rot_formula](https://latex.codecogs.com/png.image?\dpi{150}\text{Rot}(\mathbf{n},%20\theta)%20=%20\underbrace{\left[\cos\left(\frac{\theta}{2}\right)\right]}_{\text{parte%20escalar%20}(w)}%20+%20\underbrace{\left[\sin\left(\frac{\theta}{2}\right)\cdot\mathbf{n}\right]}_{\text{parte%20vectorial%20}(v)},\quad%20\mathbf{n}%20\in%20\mathbb{R}^3)
+$$
+\text{Rot}(\mathbf{n}, \theta) = \cos\left(\frac{\theta}{2}\right) + \sin\left(\frac{\theta}{2}\right) \cdot \mathbf{n}
+$$
+
+donde:
+- cos(θ/2)        → parte escalar (w)
+- sin(θ/2) · n    → parte vectorial (v), con n ∈ ℝ³ (vector unitario)
 
 Donde el ángulo θ y el eje de rotación n, se relacionan con la parte real e imaginaria del cuaternión de la forma en la que aparece en las [expresiones 5 y 6](#expresiones-5-y-6).
 <h5>Expresiones 5 y 6:
 
-![axis_angle_from_quaternion](https://latex.codecogs.com/png.image?\dpi{150}\theta%20=%202\arccos(w),%20\quad%20\mathbf{n}%20=%20\frac{\mathbf{v}}{\sin\left(\frac{\theta}{2}\right)})
+$$
+\theta = 2 \cdot \arccos(w) \\
+n = \frac{v}{\sin\left(\frac{\theta}{2}\right)}
+$$
+
+donde:
+- w: parte escalar del cuaternión
+- v: parte vectorial (v = [x, y, z])
+- n: eje unitario de rotación
 
 Antes de calcular el ángulo y el eje de rotación, hay que calcular el cuaternión que define la rotación de un punto a otro.
 Dado que se va a trabajar en cuaterniones, para calcular la rotación entre un punto A y otro B, que está dada por otro cuaternión qc se debe utilizar la [expresión 7](#expresión-7).
 <h5>Expresión 7:
 
-![q_rotation](https://latex.codecogs.com/png.image?\dpi{150}q_A%20\cdot%20q_C%20=%20q_B%20\quad%20\Rightarrow%20\quad%20q_C%20=%20q_A^{-1}%20\cdot%20q_B%20=%20[w_c,%20\mathbf{v}_c])
+$$
+q_C = q_A^{-1} \cdot q_B = [w_c, \mathbf{v}_c]
+$$
 
 Una vez calculados el eje y el ángulo de rotación, hay que interpolar el ángulo de rotación en el tiempo tomando λ como un tiempo normalizado de acuerdo con la [expresión 1](#expresión-1). Este ángulo de rotación en el tiempo se obtiene mediante la [expresión 8](#expresión-8).
 <h5>Expresión 8:
 
-![theta_lambda](https://latex.codecogs.com/png.image?\dpi{150}\theta_\lambda(t)%20=%20\lambda(t)\cdot\theta)
+$$
+\theta_\lambda(t) = \lambda(t) \cdot \theta
+$$
 
 Donde:
 
-![rotacion_inicio_fin](https://latex.codecogs.com/png.image?\dpi{150}\text{Si%20}%20t%20=%20t_i%20\Rightarrow%20\theta_\lambda%20=%200%20\quad%20\text{(la%20rotacion%20no%20ha%20comenzado)})
-
-![rotacion_fin](https://latex.codecogs.com/png.image?\dpi{150}\text{Si%20}%20t%20=%20t_f%20\Rightarrow%20\theta_\lambda%20=%20\theta%20\quad%20\text{(la%20rotacion%20ha%20finalizado)})
+$$
+\text{Si } t = t_i \Rightarrow \theta_\lambda = 0 \quad \text{(la rotación no ha comenzado)}
+$$
+$$
+\text{Si } t = t_f \Rightarrow \theta_\lambda = \theta \quad \text{(la rotación ha finalizado)}
+$$
 
 Con el ángulo de rotación respecto del tiempo ya se puede obtener el cuaternión que define la rotación en cada instante del tiempo entre A y B. Para calcular la parte real se utilizará la [expresión 9](#expresión-9) y para la parte imaginaria la [expresión 10](#expresión-10).
 <h5>Expresión 9:
 
-![wrot](https://latex.codecogs.com/png.image?\dpi{150}w_{\text{rot}}(\lambda)%20=%20\cos\left(%20\frac{\theta_\lambda(\lambda)}{2}%20\right))
+$$
+w_{\text{rot}}(\lambda) = \cos\left( \frac{\theta_\lambda(\lambda)}{2} \right)
+$$
 
 <h5>Expresión 10:
 
-![vrot](https://latex.codecogs.com/png.image?\dpi{150}\mathbf{v}_{\text{rot}}(\lambda)%20=%20\mathbf{n}%20\cdot%20\sin\left(%20\frac{\theta_\lambda(\lambda)}{2}%20\right))
+$$
+v_{\text{rot}}(\lambda) = n \sin\left( \frac{\theta_\lambda(\lambda)}{2} \right)
+$$
 
 Finalmente, podemos aplicar este cuaternión de rotación sobre qa para obtener el cuaternión interpolado qb ([expresión 11](#expresión-11)):
 <h5>Expresión 11:
 
-![q_lambda_main](https://latex.codecogs.com/png.image?\dpi{150}q_\lambda(\lambda)%20=%20q_A%20\cdot%20q_{\text{rot}}(\lambda))
-​
-![q_lambda_bounds](https://latex.codecogs.com/png.image?\dpi{150}q_\lambda(0)%20=%20q_A,%20\quad%20q_\lambda(1)%20=%20q_B)
+$$
+q_\lambda(\lambda) = q_A \cdot q_{\text{rot}}(\lambda)
+$$
 
+$$
+q_\lambda(0) = q_A, \quad q_\lambda(1) = q_B
+$$
 
 ## 2.2 Suavizado de trayectorias
 La principal utilidad del suavizado de trayectorias es que evita la aparición de discontinuidades en la velocidad, es decir, aceleraciones que se pueden ir al infinito. Si se tiene una trayectoria cartesiana definida por varios puntos, es posible el movimiento a lo largo de ella generando una trayectoria cartesiana lineal entre puntos, suavizada en los puntos intermedios.
@@ -76,12 +110,16 @@ La trayectoria se divide en 3 partes: La primera y la tercera consisten en una t
 Para el suavizado de la posición hay que tener en cuenta que la aceleración es constante en el segmento [−τ,τ] y está definida por las velocidades en el primer y tercer segmento ([expresión 12](#expresión-12)).
 <h5>Expresión 12:
 
-![p_ddot](https://latex.codecogs.com/png.image?\dpi{150}\ddot{p}%20=%20\frac{\Delta%20\dot{p}}{2\tau}%20=%20\frac{\dot{p}(\tau)%20-%20\dot{p}(-\tau)}{2\tau}%20=%20\frac{\Delta%20p_2}{2\tau%20T_2}%20-%20\frac{\Delta%20p_1}{2\tau%20T_1},%20\quad%20\ddot{p}%20\in%20\mathbb{R}^3)
+$$
+\ddot{p} = \frac{\Delta \dot{p}}{2 \tau} = \frac{\dot{p}(\tau) - \dot{p}(-\tau)}{2 \tau} = \frac{\Delta p_2}{2 \tau T_2} - \frac{\Delta p_1}{2 \tau T_1}, \quad \ddot{p} \in \mathbb{R}^3
+$$
 
 Integrando la ([expresión 12](#expresión-12)) se obtiene la expresión de la velocidad, y de esta, aplicando la condición de contorno e integrando de nuevo con una segunda condición de contorno, se obtiene la ([expresión 13](#expresión-13)) que calcula la posición suavizada para cada instante de tiempo.
 <h5>Expresión 13:
 
-![p_t_formula](https://latex.codecogs.com/png.image?\dpi{150}p(t)%20=%20p_1%20-%20\frac{(\tau%20-%20t)^2}{4\tau%20T_1}%20\,%20\Delta%20p_1%20+%20\frac{(\tau%20+%20t)^2}{4\tau%20T_2}%20\,%20\Delta%20p_2)
+$$
+p(t) = p_1 - \frac{(\tau - t)^2}{4 \tau T_1} \, \Delta p_1 + \frac{(\tau + t)^2}{4 \tau T_2} \, \Delta p_2
+$$
 
 ### 2.2.2 Suavizado de la orientación
 Ahora se tienen 3 poses. La orientación de cada pose está representada por un cuaternión q0, q1, q2.
@@ -90,28 +128,47 @@ Por lo tanto, se puede cuantificar el cambio de rotación entre q0 y q1 mediante
 De forma similar a lo que se hizo con la posición, se puede suavizar la orientación usando un polinomio de segundo orden como en la [expresión 14](#expresión-14):
 <h5>Expresión 14:
 
-![q_t_formula](https://latex.codecogs.com/png.image?\dpi{150}q(t)%20=%20q_1%20\cdot%20q\left(-\frac{(\tau%20-%20t)^2}{4\tau%20T_1}%20\,%20\theta_1,%20n_1\right)%20\cdot%20q\left(\frac{(\tau%20+%20t)^2}{4\tau%20T_2}%20\,%20\theta_2,%20n_2\right),%20\quad%20t%20\in%20[-\tau,%20\tau])
+$$
+q(t) = q_1 \cdot q\left(-\frac{(\tau - t)^2}{4 \tau T_1} \, \theta_1, n_1 \right) \cdot q\left(\frac{(\tau + t)^2}{4 \tau T_2} \, \theta_2, n_2 \right), \quad t \in [-\tau, \tau]
+$$
 
 Donde:
 
-![qk_formula](https://latex.codecogs.com/png.image?\dpi{150}q_{k1}%20=%20q\left(-\frac{(\tau%20-%20t)^2}{4\tau%20T_1}%20\,%20\theta_1,%20n_1\right),%20\quad%20q_{k2}%20=%20q\left(\frac{(\tau%20+%20t)^2}{4\tau%20T_2}%20\,%20\theta_2,%20n_2\right))
-
+$$
+q_{k1} = q\left(-\frac{(\tau - t)^2}{4 \tau T_1} \, \theta_1, n_1 \right), \quad q_{k2} = q\left(\frac{(\tau + t)^2}{4 \tau T_2} \, \theta_2, n_2 \right)
+$$
 
 qk1 y qk2 se obtienen mediante las [expresiones 15 y 16](#expresiones-15-y-16) respectivamente.
 <h5>Expresiones 15 y 16:
 
-![qk1_theta](https://latex.codecogs.com/png.image?\dpi{150}\theta_{k1}%20=%20-\frac{(\tau%20-%20t)^2}{4\tau%20T_1}%20\,%20\theta_{01}%20\quad%20\Rightarrow%20\quad%20q_{k1}%20=%20\left(%20\cos\left(%20\frac{\theta_{k1}}{2}%20\right),\;%20n_{01}%20\cdot%20\sin\left(%20\frac{\theta_{k1}}{2}%20\right)%20\right))
+$$
+\theta_{k1} = -\frac{(\tau - t)^2}{4 \tau T_1} \, \theta_{01} \quad \Rightarrow \quad
+q_{k1} = \left( \cos\left( \frac{\theta_{k1}}{2} \right),\; n_{01} \cdot \sin\left( \frac{\theta_{k1}}{2} \right) \right)
+$$
 
-![qk2_theta](https://latex.codecogs.com/png.image?\dpi{150}\theta_{k2}%20=%20\frac{(\tau%20+%20t)^2}{4\tau%20T_2}%20\,%20\theta_{12}%20\quad%20\Rightarrow%20\quad%20q_{k2}%20=%20\left(%20\cos\left(%20\frac{\theta_{k2}}{2}%20\right),\;%20n_{12}%20\cdot%20\sin\left(%20\frac{\theta_{k2}}{2}%20\right)%20\right))
+$$
+\theta_{k2} = \frac{(\tau + t)^2}{4 \tau T_2} \, \theta_{12} \quad \Rightarrow \quad
+q_{k2} = \left( \cos\left( \frac{\theta_{k2}}{2} \right),\; n_{12} \cdot \sin\left( \frac{\theta_{k2}}{2} \right) \right)
+$$
 
 Los ángulos de rotación que se utilizan para obtener los ángulos de rotación respecto del tiempo se obtienen con los conjuntos de [expresiones 17 y 18](#expresiones-17-y-18). Estas expresiones son idénticas a las [5, 6](#expresiones-5-y-6) y [7](#expresión-7) ya que tienen el mismo fin, es decir, calcular el ángulo de rotación alrededor del eje.
 <h5>Expresiones 17 y 18:
 
-![q01_formula](https://latex.codecogs.com/png.image?\dpi{150}q_{01}%20=%20q_0^{-1}%20\cdot%20q_1%20\\%20\theta_{01}%20=%202\arccos(w_{01})%20\\%20n_{01}%20=%20\frac{v_{01}}{\sin\left(\frac{\theta_{01}}{2}\right)})
+$$
+\begin{aligned}
+q_{01} &= q_0^{-1} \cdot q_1 \\
+\theta_{01} &= 2 \arccos(w_{01}) \\
+n_{01} &= \frac{v_{01}}{\sin\left(\frac{\theta_{01}}{2}\right)}
+\end{aligned}
+$$
 
-![q12_formula](https://latex.codecogs.com/png.image?\dpi{150}q_{12}%20=%20q_1^{-1}%20\cdot%20q_2%20\\%20\theta_{12}%20=%202\arccos(w_{12})%20\\%20n_{12}%20=%20\frac{v_{12}}{\sin\left(\frac{\theta_{12}}{2}\right)})
-
-
+$$
+\begin{aligned}
+q_{12} &= q_1^{-1} \cdot q_2 \\
+\theta_{12} &= 2 \arccos(w_{12}) \\
+n_{12} &= \frac{v_{12}}{\sin\left(\frac{\theta_{12}}{2}\right)}
+\end{aligned}
+$$
 
 Una vez que se han proporcionado todas las fórmulas, se pasará a la implementación en Matlab y la obtención de resultados.
 
