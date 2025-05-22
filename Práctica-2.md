@@ -112,22 +112,30 @@ Una vez que se han proporcionado todas las fórmulas, se pasará a la implementa
 Con las expresiones expuestas en el apartado anterior, ya se puede completar el código de los métodos _calculate_acceleration_ y _Integrate_vel_pos_. De esta forma el código de las funciones anteriores queda como en las figuras [1](#Figura-1) y [2](#Figura-2).
 <h5>Figura 1:
 <br><br>
-<img src="" width="400"/>
+<img src="https://github.com/user-attachments/assets/f9cef1be-28af-4c8f-9afd-e7f69968b191" width="800"/>
 
 <h5>Figura 2:
 <br><br>
-<img src="" width="300"/>
+<img src="https://github.com/user-attachments/assets/c8132443-66f4-458e-9f44-3408b8054fba" width="600"/>
 
+Una vez completado el código ya se puede probar el funcionamiento del brazo manipulador con la dinámica implementada. En el vídeo [vídeo funcionamiento](#Vídeo-funcionamiento) se pueden observar los resultados.
 
-
-
-<h5>Figura 3:
+<h5>Vídeo funcionamiento:
 <br><br>
 
-<img src="" width="300"/>
+Además mediante el gráfico rqt ([Figura 3](#Figura-3)) se pueden comprobar las relaciones entre nodos y topics del sistema.
+<h5>Figura 3:
+<br><br>
+<img src="" width="600"/>
 
-<img src="" width="300"/>
+Por último, se quiere comprobar el resultado gráfico de la visualización. Para ello, la herramienta _plotjuggler_ es ideal. Utilizando esta herramienta se obtienen los resultados mostrados en las figuras [4](#Figura-4) y [5](#Figura-5).
+<h5>Figura 4:
+<br><br>
+<img src="" width="600"/>
 
+<h5>Figura 5:
+<br><br>
+<img src="" width="600"/>
 
 
 # 4. Conclusión
