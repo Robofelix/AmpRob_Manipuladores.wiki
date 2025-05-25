@@ -18,7 +18,7 @@ Para esta parte el torque compensará todos los elementos no lineales de la din�
 <h5>Expresión 2:
 
 $$
-\mathbf{\tau} = \mathbf{M}(\mathbf{q}) /ddot{\mathbf{q}_d} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) \dot{\mathbf{q}} + \mathbf{F}_b \dot{\mathbf{q}} + \mathbf{g}
+\mathbf{\tau} = \mathbf{M}(\mathbf{q}) \ddot{\mathbf{q}_d} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) \dot{\mathbf{q}} + \mathbf{F}_b \dot{\mathbf{q}} + \mathbf{g}
 $$
 
 Se realizará otro nodo que aplique este par.
