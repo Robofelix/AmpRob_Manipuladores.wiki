@@ -24,4 +24,41 @@ $$
 Se realizará otro nodo que aplique este par.
 
 # 3. Resultados
+## 3.1 Compensación de la gravedad
+Para compensar la gravedad tenemos que aplicar un torque que compense este valor, para ello se ha creado un nodo para la compensación de la gravedad donde el torque se calcula en la función de la figura [1](#Figura-1)
+<h5>Figura 1:
+<br><br>
+<img src="https://github.com/user-attachments/assets/521e1961-c607-4fc5-824f-6cdc57ad4ba0" width="800"/>
 
+Con esto podemos crear el archivo launch y actualizar el CMakeList para luego poder compilar y ejecutar el nodo correctamente. Esto se puede ver en las figura [2](#Figura-2). El CMakeList se puede ver en la figura [5](#Figura-5).
+<h5>Figura 2:
+<br><br>
+<img src="https://github.com/user-attachments/assets/2f14c862-3b49-4b7c-a115-b32ae5d1efd9" width="800"/>
+
+Con esto podemos ejecutarlo y ver su comportamiento también cuando aplicamos fuerza mediante el siguiente vídeo:
+
+## 3.2 Control dinámico inverso completo
+Para esta parte se crea también un nodo que calcula el torque según la [expresión 2](#expresión-2) y nos queda el calculo de la figura [3](#Figura-3).
+<h5>Figura 3:
+<br><br>
+<img src="https://github.com/user-attachments/assets/d17635a7-f759-4a59-a886-ba351b147b19" width="800"/>
+
+Y creamos el launch que puede verse en la figura [4](#Figura-4).
+<h5>Figura 4:
+<br><br>
+<img src="https://github.com/user-attachments/assets/c6ec13e6-fed5-498e-8135-41e622e25df7" width="800"/>
+
+Ademas el archivo CMakeList para compilar y poder utilizar los dos nodos es el de la figura [5](#Figura-5).
+<h5>Figura 5:
+<br><br>
+<img src="https://github.com/user-attachments/assets/140055b4-8923-4985-b6f0-5abafb38682c" width="800"/>
+
+Con esto podemos ejecutar el código y aplicar fuerzas externas que realicen una trayectoria cubica y debería seguir la curva a la perfección ya que se compensan las demás fuerzas, se puede ver en el siguiente vídeo: 
+
+# 4. Conclusión
+
+Podemos ver como con la compensación de la gravedad el manipulador ya cae pero si le aplicamos la trayectoria cubica quedaría así:
+
+video
+
+Donde se puede ver como no la sigue a la perfección ya que no compensa otros parámetros como por ejemplo la inercia o fuerzas viscosas, en cambio el nodo donde se compensa todo lo de nuestro modelo del manipulador vemos como es mucho más eficaz ya que se puede comandar el robot con el.
