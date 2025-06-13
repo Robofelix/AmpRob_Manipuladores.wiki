@@ -134,3 +134,10 @@ En la [figura 11](#figura-11), haciendo simétricas las matrices de control y la
 <br><br>
 
 # Conclusión
+En esta práctica se ha implementado un controlador de fuerzas con bucle interno de posición para un manipulador RR, permitiendo estudiar el comportamiento del sistema bajo diferentes configuraciones de control. A partir de la teoría de control en el espacio operacional y el modelado del entorno como un sistema elástico, se ha desarrollado una ley de control basada en la dinámica inversa que permite regular la interacción del efector final con su entorno.
+
+La simulación con control proporcional (P) mostró que, aunque es posible estabilizar la fuerza en una dirección para obtener la consigna de posición deseada, existe un error estacionario notable. Esto revela la limitación del control P para eliminar errores permanentes en presencia de perturbaciones.
+
+La incorporación de una acción integral (control PI) en el lazo externo de fuerzas permitió eliminar dicho error en régimen permanente, logrando que la fuerza alcanzara su referencia deseada y reduciendo el impacto de 𝑥𝑟. Además, se observó que para obtener la respuesta deseada para la posición, se debe hacer un control de todas las direcciones aunque no actúen fuerzas en ellas.
+
+En conjunto, esta práctica ha permitido comprender cómo la estructura del control de fuerzas con bucle interno de posición, junto con el diseño adecuado de los controladores externos e internos, impacta directamente en el comportamiento del manipulador tanto en posición como en fuerza.
