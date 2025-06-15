@@ -6,6 +6,7 @@ El objetivo de esta practica es partiendo de la parte de cancelación de la din�
 
 # 2. Fundamento teórico
 Siguiendo el esquema se necesita implementar un modelo de cinemática directa para obtener la posición del efector final en función de las posiciones articulares mediante la siguiente ecuación:
+
 \[
 x =
 \begin{bmatrix}
