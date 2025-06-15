@@ -57,7 +57,7 @@ Con esto podemos ejecutar el código y aplicar fuerzas externas que realicen una
 
 # 4. Conclusión
 
-Podemos ver como con la compensación de la gravedad el manipulador ya cae pero si le aplicamos la trayectoria cubica quedaría así:
+Podemos ver como con la compensación de la gravedad el manipulador ya no cae pero si le aplicamos la trayectoria cubica quedaría así:
 
 video
 
