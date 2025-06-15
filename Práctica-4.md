@@ -9,7 +9,7 @@ Siguiendo el esquema se necesita implementar un modelo de cinemática directa pa
 \[
 x =
 \begin{bmatrix}
-\l_1* \cos(\q_1) + \l_2 * \cos(\q_1 + \q_2) \\
-\l_1* \sin(\q_1) + \l_2 * \sin(\q_1 + \q_2)
+l_1 \cdot \cos(q_1) + l_2 \cdot \cos(q_1 + q_2) \\
+l_1 \cdot \sin(q_1) + l_2 \cdot \sin(q_1 + q_2)
 \end{bmatrix}
 \]
