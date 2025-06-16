@@ -37,6 +37,13 @@ Con esto podemos crear el archivo launch y actualizar el CMakeList para luego po
 
 Con esto podemos ejecutarlo y ver su comportamiento también cuando aplicamos fuerza mediante el siguiente vídeo:
 
+<h5>Compensación de gravedad:
+<br><br>
+
+https://github.com/user-attachments/assets/b4875bab-5fda-42c3-97ed-0b9889dd0165
+
+Podemos ver que el manipulador hace movimientos que no estamos aplicando por fuerzas externas dado que solo se compensa la gravedad.
+
 ## 3.2 Control dinámico inverso completo
 Para esta parte se crea también un nodo que calcula el torque según la [expresión 2](#expresión-2) y nos queda el calculo de la figura [3](#Figura-3).
 <h5>Figura 3:
@@ -55,10 +62,31 @@ Ademas el archivo CMakeList para compilar y poder utilizar los dos nodos es el d
 
 Con esto podemos ejecutar el código y aplicar fuerzas externas que realicen una trayectoria cubica y debería seguir la curva a la perfección ya que se compensan las demás fuerzas, se puede ver en el siguiente vídeo: 
 
+<h5>Control dinámico inverso completo:
+<br><br>
+
+https://github.com/user-attachments/assets/6754746b-62f5-4f44-9333-637820a4a97f
+
+
+Obteniendo el siguiente gráfico:
+<h5>Figura 6:
+<br><br>
+<img src="https://github.com/user-attachments/assets/bc9ee556-025e-4e8d-ada2-4c4769374f97" width="800"/>
+
 # 4. Conclusión
 
-Podemos ver como con la compensación de la gravedad el manipulador ya no cae pero si le aplicamos la trayectoria cubica quedaría así:
+Podemos ver como con la compensación de la gravedad el manipulador ya no cae pero si le aplicamos fuerzas no hace solo el movimiento de la fuerza que aplicamos ya que nuestro controlador solo cancela la gravedad no compensa otros parámetros como por ejemplo la inercia o fuerzas viscosas, en cambio el nodo donde se compensa todo lo de nuestro modelo del manipulador vemos como es mucho más eficaz ya que se puede comandar el robot con el.
 
-video
+Para comprobarlo vamos a realizar un cambio de los parámetros aumentándolos para ver las carencias del control solo de compensación de gravedad.
 
-Donde se puede ver como no la sigue a la perfección ya que no compensa otros parámetros como por ejemplo la inercia o fuerzas viscosas, en cambio el nodo donde se compensa todo lo de nuestro modelo del manipulador vemos como es mucho más eficaz ya que se puede comandar el robot con el.
+<h5>Con compensación de gravedad:
+<br><br>
+
+https://github.com/user-attachments/assets/0276e02e-daa2-4438-9c7e-a7f5ef34342c
+
+<h5>Con la dinámica completa:
+<br><br>
+
+https://github.com/user-attachments/assets/a24cbd4f-7205-492f-b99e-39bbe491e546
+
+Se puede ver como con compensación de la gravedad no se consigue dejar quieto mientras que con el control dinámico completo si se consigue comandar el robot perfectamente aunque por los parámetros configurados no se mueve a mucha velocidad
