@@ -26,13 +26,18 @@ Podemos calcular también las velocidades cartesianas a partir del jacobiano:
 Y las aceleraciones deseadas:
 
 <h5>Expresión 4:
+
 ![image](https://github.com/user-attachments/assets/82b865c3-fc2d-47d5-b0d2-a7c44b913be4)
 
 donde:
 
+<h5>Expresión 5:
+
 ![image](https://github.com/user-attachments/assets/b283c937-a3c6-41c5-ab3e-deadc39d527b)
 
 Y calculamos también las aceleraciones articulares que le tenemos que dar al brazo:
+
+<h5>Expresión 6:
 
 ![image](https://github.com/user-attachments/assets/2766028a-79c8-477f-beef-d711815a7d38)
 
