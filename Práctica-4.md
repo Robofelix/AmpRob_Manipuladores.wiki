@@ -8,16 +8,19 @@ El objetivo de esta practica es partiendo de la parte de cancelación de la din�
 Siguiendo el esquema se necesita implementar un modelo de cinemática directa para obtener la posición del efector final en función de las posiciones articulares mediante la siguiente ecuación:
 
 <h5>Expresión 1:
+
 ![image](https://github.com/user-attachments/assets/50b7b9e1-f268-4172-b977-0425b9ddb156)
 
 Además el controlador tiene que calcular los jacobianos en función de los nuevos datos:
 
 <h5>Expresión 2:
+
 ![image](https://github.com/user-attachments/assets/7738eea7-be8b-4482-a480-5c9acb256ca0)
 
 Podemos calcular también las velocidades cartesianas a partir del jacobiano:
 
 <h5>Expresión 3:
+
 ![image](https://github.com/user-attachments/assets/96a66ab0-5293-4b43-83d8-566aaeaa1a09)
 
 Y las aceleraciones deseadas:
