@@ -123,20 +123,35 @@ Una vez completado el código ya se puede probar el funcionamiento del brazo man
 <h5>Vídeo funcionamiento:
 <br><br>
 
+https://github.com/user-attachments/assets/d1dd30d4-8ac8-47c9-954f-56b85b157acd
+
+
 Además mediante el gráfico rqt ([Figura 3](#Figura-3)) se pueden comprobar las relaciones entre nodos y topics del sistema.
 <h5>Figura 3:
 <br><br>
-<img src="" width="600"/>
+<img src="https://github.com/user-attachments/assets/5e578374-dc79-4421-bef2-c440958cc5b6" width="600"/>
 
-Por último, se quiere comprobar el resultado gráfico de la visualización. Para ello, la herramienta _plotjuggler_ es ideal. Utilizando esta herramienta se obtienen los resultados mostrados en las figuras [4](#Figura-4) y [5](#Figura-5).
+
+Por último, se quiere comprobar el resultado gráfico de la visualización. Para ello, la herramienta _plotjuggler_ es ideal. Utilizando esta herramienta se obtienen los resultados mostrados en las figura [4](#Figura-4).
 <h5>Figura 4:
 <br><br>
-<img src="" width="600"/>
+<img src="https://github.com/user-attachments/assets/2aa74191-b873-4c74-8964-d55444d07650" width="600"/>
 
-<h5>Figura 5:
-<br><br>
-<img src="" width="600"/>
 
 
 # 4. Conclusión
 
+Vemos que hemos conseguido que el brazo tenga su dinámica y como se puede ver como cae por la gravedad. Para ver otro ejemplo se van a configurar los parámetros que se ven en la figura [5](#Figura-5) y se grabara un vídeo de su funcionamiento.
+<h5>Figura 5:
+<br><br>
+<img src="https://github.com/user-attachments/assets/1c216f8d-3691-45ff-908f-95fd9cc25042" width="600"/>
+
+<h5>Vídeo funcionamiento con nuevos parámetros:
+<br><br>
+
+
+
+Y pueden verse los resultados en la figura [6](#Figura-6). Puede verse que al aumentar las masas y disminuir la gravedad el brazo tiene mucha inercia y no se detiene tan fácilmente.
+<h5>Figura 6:
+<br><br>
+<img src="https://github.com/user-attachments/assets/19fc14af-0e91-4f58-94bd-888d9fb56106" width="600"/>
