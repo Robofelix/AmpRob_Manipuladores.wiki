@@ -149,6 +149,7 @@ Vemos que hemos conseguido que el brazo tenga su dinámica y como se puede ver c
 <h5>Vídeo funcionamiento con nuevos parámetros:
 <br><br>
 
+https://github.com/user-attachments/assets/fb73ee24-3be0-4df2-8567-c79587f8f308
 
 
 Y pueden verse los resultados en la figura [6](#Figura-6). Puede verse que al aumentar las masas y disminuir la gravedad el brazo tiene mucha inercia y no se detiene tan fácilmente.
